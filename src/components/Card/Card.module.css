@@ -1,0 +1,141 @@
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background var(--transition), box-shadow var(--transition), border-color var(--transition);
+  user-select: none;
+}
+
+.card:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.card.dragging {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+  opacity: 0.95;
+  transform: rotate(1.5deg);
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #fff;
+  letter-spacing: 0.02em;
+  opacity: 0.92;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.priority {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.priority[data-priority="low"] {
+  background: rgba(76, 175, 125, 0.2);
+  color: var(--priority-low);
+  border: 1px solid rgba(76, 175, 125, 0.3);
+}
+.priority[data-priority="medium"] {
+  background: rgba(230, 185, 61, 0.2);
+  color: var(--priority-medium);
+  border: 1px solid rgba(230, 185, 61, 0.3);
+}
+.priority[data-priority="high"] {
+  background: rgba(230, 157, 61, 0.2);
+  color: var(--priority-high);
+  border: 1px solid rgba(230, 157, 61, 0.3);
+}
+.priority[data-priority="critical"] {
+  background: rgba(224, 82, 82, 0.2);
+  color: var(--priority-critical);
+  border: 1px solid rgba(224, 82, 82, 0.3);
+}
+
+.dueDate {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.dueDate[data-status="overdue"] {
+  background: rgba(224, 82, 82, 0.25);
+  color: var(--danger);
+  border: 1px solid rgba(224, 82, 82, 0.4);
+  font-weight: 700;
+}
+
+.dueDate[data-status="due-soon"] {
+  background: rgba(230, 185, 61, 0.2);
+  color: var(--warning);
+  border: 1px solid rgba(230, 185, 61, 0.3);
+}
+
+.dueDate[data-status="upcoming"] {
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.overdueIcon {
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.checklist {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.checklist.checklistDone {
+  color: var(--success);
+  background: rgba(76, 175, 125, 0.1);
+  border-color: rgba(76, 175, 125, 0.25);
+}
+
+.hasDesc {
+  font-size: 14px;
+  color: var(--text-faint);
+  line-height: 1;
+}

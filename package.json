@@ -1,0 +1,60 @@
+{
+  "name": "kanban-project",
+  "version": "1.0.0",
+  "description": "Personal Kanban board — local, single-user, no backend",
+  "author": {
+    "name": "KanFlow",
+    "email": "noreply@kanflow.local"
+  },
+  "homepage": "https://github.com/local/kanflow",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "concurrently -n vite,electron -c cyan,yellow \"npm run dev\" \"wait-on http://localhost:5173 && electron . --no-sandbox\"",
+    "electron:build": "npm run build && electron-builder",
+    "electron:build:linux": "npm run build && electron-builder --linux",
+    "electron:build:mac": "npm run build && electron-builder --mac",
+    "electron:build:win": "npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@hello-pangea/dnd": "^16.6.0",
+    "date-fns": "^3.6.0",
+    "marked": "^12.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "concurrently": "^8.2.2",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.kanflow.app",
+    "productName": "KanFlow",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Utility"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": ["nsis"]
+    }
+  }
+}
